@@ -3776,7 +3776,20 @@
       }
     }
 
-    document.getElementById('btn-logout').addEventListener('click', () => {
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      const logoutBtn = document.getElementById('btn-logout');
+      if (currentUser && currentUser.role === 'admin' && examSettings && examSettings.classroomExamActive) {
+        const stopCfg = Object.assign({}, examSettings, { classroomExamActive: false });
+        examSettings = stopCfg;
+        saveLocalExamSettings(stopCfg);
+        if (getGasUrl()) {
+          if (logoutBtn) { logoutBtn.disabled = true; logoutBtn.textContent = '結束測驗中...'; }
+          try {
+            await callGasApi(Object.assign({ action: 'saveSettings', settings: stopCfg }, adminAuthPayload()));
+          } catch (e) {}
+          if (logoutBtn) { logoutBtn.disabled = false; logoutBtn.textContent = '登出'; }
+        }
+      }
       stopClassroomPolling(); stopAutoStartCountdown(); stopExamTimer(); stopGameLoop(false); stopMoleGame(false);
       stopAdminResultsAutoSync(); stopLeaderboardAutoSync();
       currentUser = null;
