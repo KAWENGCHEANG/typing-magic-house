@@ -786,6 +786,33 @@
     .timer-display.urgent { color: #c64845; animation: blink 0.8s infinite; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
+    .exam-submit-float {
+      padding: 13px 28px !important;
+      font-size: 22px !important;
+      font-weight: 900 !important;
+      border-radius: 999px !important;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #4cb963 0%, #2e8b47 100%) !important;
+      color: #fffdf6 !important;
+      border: 3px solid #fffdf6 !important;
+      box-shadow: 0 10px 24px rgba(46, 139, 71, 0.42), 0 0 0 4px rgba(76, 185, 99, 0.28) !important;
+      animation: examSubmitFloat 1.5s ease-in-out infinite;
+      cursor: pointer;
+    }
+    .exam-submit-float:hover {
+      background: linear-gradient(180deg, #56c96e 0%, #339a4f 100%) !important;
+    }
+    @keyframes examSubmitFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 10px 24px rgba(46, 139, 71, 0.42), 0 0 0 4px rgba(76, 185, 99, 0.28);
+      }
+      50% {
+        transform: translateY(-7px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(46, 139, 71, 0.52), 0 0 0 10px rgba(76, 185, 99, 0.14);
+      }
+    }
+
     .progress-track { height: 11px; background: #e8dec5; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s; }
     .progress-fill.time-bar { background: linear-gradient(90deg, #4a8eb3, #5ea686); }
@@ -5344,18 +5371,18 @@
 
       const stEl = document.getElementById('exam-eng-stage');
       stEl.classList.remove('article-stage');
-      stEl.innerHTML = `<div style="font-size:52px;line-height:1;">🎉</div><div style="font-size:21px;font-weight:900;color:#2b6e3f;margin-top:6px;">全部內容已完成！</div><div style="font-size:14.5px;font-weight:700;color:#5f6a58;margin-top:4px;">用時 ${Math.round(examActualElapsedSec)} 秒 · 請按右上角「✅ 提交」送出成績</div>`;
+      stEl.innerHTML = `<div style="font-size:52px;line-height:1;">🎉</div><div style="font-size:22px;font-weight:900;color:#2b6e3f;margin-top:6px;">全部內容已完成！</div><div style="font-size:15px;font-weight:700;color:#5f6a58;margin-top:4px;margin-bottom:14px;">用時 ${Math.round(examActualElapsedSec)} 秒 · 請點下方或右上角的「提交」鍵送出成績</div><button type="button" class="btn btn-success exam-submit-float" onclick="if(examAllFinished)finishExam();">✅ 立即提交成績</button>`;
 
       const fb = document.getElementById('exam-feedback');
       fb.className = 'quiz-feedback ok';
-      fb.textContent = '✅ 太棒了！你已在限時前完成全部內容，請按右上角「✅ 提交」送出成績！';
+      fb.textContent = '✅ 太棒了！你已在限時前完成全部內容，快按下浮動的「✅ 提交成績」按鈕吧！';
 
       const subBtn = document.getElementById('btn-finish-early');
       if (subBtn) {
-        subBtn.className = 'btn btn-success';
-        subBtn.style.padding = '8px 18px';
-        subBtn.style.fontSize = '15px';
-        subBtn.textContent = '✅ 提交';
+        subBtn.className = 'btn btn-success exam-submit-float';
+        subBtn.style.padding = '';
+        subBtn.style.fontSize = '';
+        subBtn.textContent = '✅ 提交成績';
         subBtn.classList.remove('hidden');
       }
       updateExamHud();
